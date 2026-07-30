@@ -1,0 +1,16 @@
+/* uni.scss —— 全局可用的 SCSS 变量，可在各页面/组件中直接使用 */
+$tea-primary: #1a9d6b;
+$tea-primary-dark: #137a52;
+$tea-accent: #c9852f;
+$tea-bg: #f7f4ec;
+$tea-card: #ffffff;
+$tea-text: #2b2b2b;
+$tea-text-weak: #8a8a8a;
+
+/* 圆角 */
+$radius-sm: 12rpx;
+$radius-md: 20rpx;
+$radius-lg: 32rpx;
+
+/* 阴影 */
+$shadow-card: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);

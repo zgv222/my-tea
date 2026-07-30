@@ -1,0 +1,113 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "茶语",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": false
+      }
+    },
+    {
+      "path": "pages/identify/identify",
+      "style": {
+        "navigationBarTitleText": "识茶",
+        "navigationBarBackgroundColor": "#1a9d6b",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/academy/academy",
+      "style": {
+        "navigationBarTitleText": "学院",
+        "navigationBarBackgroundColor": "#1a9d6b",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/mine/mine",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationBarBackgroundColor": "#1a9d6b",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/tea-detail/tea-detail",
+      "style": {
+        "navigationBarTitleText": "茶品详情"
+      }
+    },
+    {
+      "path": "pages/search/search",
+      "style": {
+        "navigationBarTitleText": "搜索",
+        "navigationBarBackgroundColor": "#1a9d6b",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/culture/culture",
+      "style": {
+        "navigationBarTitleText": "茶文化"
+      }
+    },
+    {
+      "path": "pages/quick/brew",
+      "style": {
+        "navigationBarTitleText": "泡茶"
+      }
+    },
+    {
+      "path": "pages/quick/gift",
+      "style": {
+        "navigationBarTitleText": "茶礼"
+      }
+    },
+    {
+      "path": "pages/quick/diary",
+      "style": {
+        "navigationBarTitleText": "茶日记"
+      }
+    }
+  ],
+  "tabBar": {
+    "custom": false,
+    "color": "#8a8a8a",
+    "selectedColor": "#1a9d6b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "/static/tabbar/home.png",
+        "selectedIconPath": "/static/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/identify/identify",
+        "text": "识茶",
+        "iconPath": "/static/tabbar/tea.png",
+        "selectedIconPath": "/static/tabbar/tea-active.png"
+      },
+      {
+        "pagePath": "pages/academy/academy",
+        "text": "学院",
+        "iconPath": "/static/tabbar/book.png",
+        "selectedIconPath": "/static/tabbar/book-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "/static/tabbar/user.png",
+        "selectedIconPath": "/static/tabbar/user-active.png"
+      }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "茶语",
+    "navigationBarBackgroundColor": "#f7f4ec",
+    "backgroundColor": "#f7f4ec"
+  }
+}

@@ -1,0 +1,44 @@
+// 简化版二十四节气推算（基于公历近似日期，误差 ±1 天，足以支撑「今日宜饮」展示）
+const SOLAR_TERMS = [
+  { name: '小寒', month: 1, day: 5 },
+  { name: '大寒', month: 1, day: 20 },
+  { name: '立春', month: 2, day: 4 },
+  { name: '雨水', month: 2, day: 19 },
+  { name: '惊蛰', month: 3, day: 5 },
+  { name: '春分', month: 3, day: 20 },
+  { name: '清明', month: 4, day: 4 },
+  { name: '谷雨', month: 4, day: 20 },
+  { name: '立夏', month: 5, day: 5 },
+  { name: '小满', month: 5, day: 21 },
+  { name: '芒种', month: 6, day: 5 },
+  { name: '夏至', month: 6, day: 21 },
+  { name: '小暑', month: 7, day: 7 },
+  { name: '大暑', month: 7, day: 22 },
+  { name: '立秋', month: 8, day: 7 },
+  { name: '处暑', month: 8, day: 23 },
+  { name: '白露', month: 9, day: 7 },
+  { name: '秋分', month: 9, day: 23 },
+  { name: '寒露', month: 10, day: 8 },
+  { name: '霜降', month: 10, day: 23 },
+  { name: '立冬', month: 11, day: 7 },
+  { name: '小雪', month: 11, day: 22 },
+  { name: '大雪', month: 12, day: 7 },
+  { name: '冬至', month: 12, day: 21 },
+]
+
+/**
+ * 根据日期返回当前所处节气名称
+ */
+export function getSolarTerm(date: Date = new Date()): string {
+  const m = date.getMonth() + 1
+  const d = date.getDate()
+  let current = SOLAR_TERMS[SOLAR_TERMS.length - 1] // 默认冬至（跨年回退）
+  for (const term of SOLAR_TERMS) {
+    if (m > term.month || (m === term.month && d >= term.day)) {
+      current = term
+    } else {
+      break
+    }
+  }
+  return current.name
+}
