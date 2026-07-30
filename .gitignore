@@ -1,5 +1,6 @@
 # Dependencies
-node_modules/
+# 注意：node_modules/ 已按需求手动纳入版本控制（不推荐常规做法，会使仓库体积暴涨）
+# node_modules/
 
 # UniApp build output
 dist/
