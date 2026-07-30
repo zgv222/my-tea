@@ -1,6 +1,5 @@
 # Dependencies
-# 注意：node_modules/ 已按需求手动纳入版本控制（不推荐常规做法，会使仓库体积暴涨）
-# node_modules/
+node_modules/
 
 # UniApp build output
 dist/
@@ -32,3 +31,4 @@ yarn-error.log*
 
 # WeChat devtools private config (may contain AppID/secret)
 project.private.config.json
+
