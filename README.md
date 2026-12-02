@@ -123,6 +123,17 @@ UniApp 源码（`web/src/`）**不能直接**被微信开发者工具识别，�
 
 > ⚠️ **关键点**：永远让开发者工具指向 `web/dist/` 下的产物目录，不要直接指向 `web/src/`。
 
+### 接口联调
+
+前端已接入后端 API（`web/src/api/` + `web/src/utils/request.ts`），接口失败时自动降级到 `web/src/data/teas.ts` 的 Mock 数据。
+
+- 接口地址配置在 `web/src/config.ts` 的 `API_BASE_URL`，默认 `http://localhost:3000/api/v1`
+- 微信开发者工具需勾选：**详情 → 本地设置 → 不校验合法域名**
+- 真机调试（手机与电脑不同机）：把 `API_BASE_URL` 改成电脑局域网 IP，如 `http://192.168.1.10:3000/api/v1`
+- 后端需先启动：`npm run dev:api`
+
+当前仅接入**无需鉴权**的接口（首页、识茶、搜索、详情、学院、文化）。用户相关接口（日记/收藏/画像）待接入登录后再开放。
+
 ---
 
 ## 🧭 底部导航栏（TabBar）

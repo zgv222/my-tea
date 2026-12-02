@@ -21,7 +21,7 @@
           v-for="h in hotWords"
           :key="h"
           class="hot-word"
-          @click="keyword = h"
+          @click="((keyword = h), doSearch())"
         >
           {{ h }}
         </text>
@@ -42,27 +42,28 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { teas } from '@/data/teas'
+import { ref, onMounted } from 'vue'
+import { getHotWords, search } from '@/api'
 import TeaCard from '@/components/tea-card.vue'
+import type { Tea } from '@/types'
 
 const keyword = ref('')
-const hotWords = ['西湖龙井', '安吉白茶', '铁观音', '大红袍', '工夫茶', '白毫银针']
+const hotWords = ref<string[]>([])
+const results = ref<Tea[]>([])
 
-const results = computed(() => {
-  const k = keyword.value.trim()
-  if (!k) return []
-  return teas.filter(
-    (t) =>
-      t.name.includes(k) ||
-      t.category.includes(k) ||
-      t.origin.includes(k) ||
-      t.flavors.some((f) => f.includes(k))
-  )
+onMounted(async () => {
+  hotWords.value = await getHotWords()
 })
 
-const doSearch = () => {
+const doSearch = async () => {
   uni.hideKeyboard()
+  const k = keyword.value.trim()
+  if (!k) {
+    results.value = []
+    return
+  }
+  const data = await search(k)
+  results.value = data.teas
 }
 </script>
 

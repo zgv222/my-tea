@@ -1,7 +1,6 @@
-import { Body, Controller, Get, Post } from '@nestjs/common'
+import { Controller, Get, Post } from '@nestjs/common'
 import { HomeService } from './home.service'
 import { Public } from '../../common/decorators/public.decorator'
-import { CurrentUser } from '../user/current-user.decorator'
 
 @Controller('home')
 export class HomeController {
@@ -14,14 +13,27 @@ export class HomeController {
   }
 
   @Public()
+  @Get('banners')
+  banners() {
+    return this.homeService.banners()
+  }
+
+  @Public()
+  @Get('quick-entries')
+  quickEntries() {
+    return this.homeService.quickEntries()
+  }
+
+  @Public()
   @Get('today')
   today() {
     return this.homeService.today()
   }
 
+  // 暂不做鉴权：使用默认口味画像；后续接入登录后改为按用户画像推荐
+  @Public()
   @Post('recommend')
-  async recommend(@CurrentUser('id') userId: string) {
-    const user = await this.homeService.getUserProfile(userId)
-    return this.homeService.recommend(user?.flavorProfile)
+  recommend() {
+    return this.homeService.recommend()
   }
 }

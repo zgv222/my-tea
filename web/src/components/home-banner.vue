@@ -27,9 +27,18 @@
 </template>
 
 <script setup lang="ts">
-import { banners } from '@/data/teas'
+import { ref, onMounted } from 'vue'
+import { getHomeSummary } from '@/api'
+import { banners as mockBanners } from '@/data/teas'
 import { navigateTo } from '@/utils/navigate'
 import type { BannerItem } from '@/types'
+
+const banners = ref<BannerItem[]>(mockBanners)
+
+onMounted(async () => {
+  const data = await getHomeSummary()
+  banners.value = data.banners
+})
 
 const onTap = (item: BannerItem) => {
   navigateTo(item.path)

@@ -13,19 +13,31 @@
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue'
-import { todayRecommend } from '@/data/teas'
+import { ref, onMounted } from 'vue'
+import { getToday } from '@/api'
+import { todayRecommend as mockRecommend } from '@/data/teas'
 import { getSolarTerm } from '@/utils/solarTerm'
 import { navigateTo } from '@/utils/navigate'
+import type { Tea } from '@/types'
 
-const recommend = reactive({
+interface TodayData {
+  solarTerm: string
+  slogan: string
+  tea: Tea
+}
+
+const recommend = ref<TodayData>({
   solarTerm: getSolarTerm(),
-  slogan: todayRecommend.slogan,
-  tea: todayRecommend.tea,
+  slogan: mockRecommend.slogan,
+  tea: mockRecommend.tea,
+})
+
+onMounted(async () => {
+  recommend.value = await getToday()
 })
 
 const onTap = () => {
-  navigateTo(`/pages/tea-detail/tea-detail?id=${recommend.tea.id}`)
+  navigateTo(`/pages/tea-detail/tea-detail?id=${recommend.value.tea.id}`)
 }
 </script>
 

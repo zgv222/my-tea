@@ -26,11 +26,18 @@
 </template>
 
 <script setup lang="ts">
-import { teaCultures } from '@/data/teas'
+import { ref, onMounted } from 'vue'
+import { getHomeSummary } from '@/api'
+import { teaCultures as mockCultures } from '@/data/teas'
 import { navigateTo } from '@/utils/navigate'
 import type { TeaCulture } from '@/types'
 
-const cultures = teaCultures
+const cultures = ref<TeaCulture[]>(mockCultures)
+
+onMounted(async () => {
+  const data = await getHomeSummary()
+  cultures.value = data.cultures
+})
 
 const onTap = (item: TeaCulture) => {
   navigateTo(`/pages/culture/culture?id=${item.id}`)

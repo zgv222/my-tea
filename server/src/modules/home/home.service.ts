@@ -34,10 +34,18 @@ const DEFAULT_PROFILE = ['清甜', '鲜爽', '淡雅', '回甘']
 export class HomeService {
   constructor(private readonly prisma: PrismaService) {}
 
+  async banners() {
+    return this.prisma.banner.findMany({ where: { enabled: true }, orderBy: { sortOrder: 'asc' } })
+  }
+
+  async quickEntries() {
+    return this.prisma.quickEntry.findMany({ orderBy: { sortOrder: 'asc' } })
+  }
+
   async summary() {
     const [banners, quickEntries, cultures] = await Promise.all([
-      this.prisma.banner.findMany({ where: { enabled: true }, orderBy: { sortOrder: 'asc' } }),
-      this.prisma.quickEntry.findMany({ orderBy: { sortOrder: 'asc' } }),
+      this.banners(),
+      this.quickEntries(),
       this.prisma.culture.findMany({ orderBy: { createdAt: 'asc' }, take: 2 }),
     ])
     return { banners, quickEntries, cultures }
@@ -52,10 +60,6 @@ export class HomeService {
       slogan: `今日${solarTerm}，宜一盏应季好茶`,
       tea: fallback,
     }
-  }
-
-  async getUserProfile(userId: string) {
-    return this.prisma.user.findUnique({ where: { id: userId } })
   }
 
   async recommend(profile?: string[]) {

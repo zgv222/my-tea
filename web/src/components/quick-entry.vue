@@ -15,11 +15,18 @@
 </template>
 
 <script setup lang="ts">
-import { quickEntries } from '@/data/teas'
+import { ref, onMounted } from 'vue'
+import { getHomeSummary } from '@/api'
+import { quickEntries as mockEntries } from '@/data/teas'
 import { navigateTo } from '@/utils/navigate'
 import type { QuickEntry } from '@/types'
 
-const entries = quickEntries
+const entries = ref<QuickEntry[]>(mockEntries)
+
+onMounted(async () => {
+  const data = await getHomeSummary()
+  entries.value = data.quickEntries
+})
 
 const onTap = (item: QuickEntry) => {
   navigateTo(item.path)

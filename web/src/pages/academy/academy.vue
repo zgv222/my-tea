@@ -45,18 +45,21 @@
 </template>
 
 <script setup lang="ts">
-import { teaCultures } from '@/data/teas'
+import { ref, onMounted } from 'vue'
+import { getCultures, getCourses } from '@/api'
+import { teaCultures as mockCultures } from '@/data/teas'
 import { navigateTo } from '@/utils/navigate'
 import type { TeaCulture } from '@/types'
+import type { Course } from '@/api'
 
-const cultures = teaCultures
+const cultures = ref<TeaCulture[]>(mockCultures)
+const courses = ref<Course[]>([])
 
-const courses = [
-  { icon: '🍃', title: '零基础识茶入门', desc: '10 分钟看懂六大茶类' },
-  { icon: '🫖', title: '盖碗冲泡十二式', desc: '手把手教你泡好一壶茶' },
-  { icon: '🎁', title: '茶礼与待客之道', desc: '送对茶，更送心意' },
-  { icon: '📔', title: '我的茶日记', desc: '记录每日一盏清欢' },
-]
+onMounted(async () => {
+  const [cList, courseList] = await Promise.all([getCultures(), getCourses()])
+  cultures.value = cList
+  courses.value = courseList
+})
 
 const open = (item: TeaCulture) => {
   navigateTo(`/pages/culture/culture?id=${item.id}`)

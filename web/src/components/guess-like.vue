@@ -13,10 +13,17 @@
 </template>
 
 <script setup lang="ts">
-import { guessLike } from '@/data/teas'
+import { ref, onMounted } from 'vue'
+import { getRecommend } from '@/api'
+import { guessLike as mockList } from '@/data/teas'
 import TeaCard from './tea-card.vue'
+import type { Tea } from '@/types'
 
-const list = guessLike
+const list = ref<Tea[]>(mockList)
+
+onMounted(async () => {
+  list.value = await getRecommend()
+})
 </script>
 
 <style lang="scss" scoped>

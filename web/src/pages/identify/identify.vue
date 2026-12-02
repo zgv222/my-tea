@@ -42,17 +42,29 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { teas } from '@/data/teas'
+import { computed, ref, watch } from 'vue'
+import { getTeas } from '@/api'
+import { teas as mockTeas } from '@/data/teas'
 import TeaCard from '@/components/tea-card.vue'
+import type { Tea } from '@/types'
 
 const categories = ['全部', '绿茶', '白茶', '黄茶', '青茶', '红茶', '黑茶']
 const activeCat = ref('全部')
+const teas = ref<Tea[]>(mockTeas)
 
 const filtered = computed(() =>
   activeCat.value === '全部'
-    ? teas
-    : teas.filter((t) => t.category === activeCat.value)
+    ? teas.value
+    : teas.value.filter((t) => t.category === activeCat.value),
+)
+
+watch(
+  activeCat,
+  async (cat) => {
+    const data = await getTeas(cat)
+    teas.value = data.items
+  },
+  { immediate: true },
 )
 </script>
 

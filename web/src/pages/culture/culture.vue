@@ -23,14 +23,20 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
+import { getCultureDetail } from '@/api'
 import { teaCultures } from '@/data/teas'
 import type { TeaCulture } from '@/types'
 
 const culture = ref<TeaCulture>()
 
-onLoad((options: any) => {
+onLoad(async (options: any) => {
   const id = options?.id
-  culture.value = teaCultures.find((c) => c.id === id)
+  if (!id) return
+  try {
+    culture.value = await getCultureDetail(id)
+  } catch {
+    culture.value = teaCultures.find((c) => c.id === id)
+  }
   if (culture.value) {
     uni.setNavigationBarTitle({ title: culture.value.title })
   }

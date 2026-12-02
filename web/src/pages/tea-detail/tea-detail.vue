@@ -49,14 +49,20 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
+import { getTeaDetail } from '@/api'
 import { getTeaById } from '@/data/teas'
 import type { Tea } from '@/types'
 
 const tea = ref<Tea>()
 
-onLoad((options: any) => {
+onLoad(async (options: any) => {
   const id = options?.id
-  if (id) tea.value = getTeaById(id)
+  if (!id) return
+  try {
+    tea.value = await getTeaDetail(id)
+  } catch {
+    tea.value = getTeaById(id)
+  }
   if (!tea.value) {
     uni.showToast({ title: '未找到该茶品', icon: 'none' })
   }
