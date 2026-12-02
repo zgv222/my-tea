@@ -37,24 +37,32 @@
 ## 📁 目录结构
 
 ```
-my-tea/
-├── src/
-│   ├── components/        # 通用组件（搜索栏、Banner、快捷入口、茶卡片等）
-│   ├── pages/             # 页面（index/identify/academy/mine + 子页）
-│   ├── static/tabbar/     # 底部导航栏图标（png）
-│   ├── types/             # TS 类型定义
-│   ├── data/              # Mock 数据（茶品、Banner、文化文章等）
-│   ├── utils/             # 工具函数（节气计算、路由跳转）
-│   ├── App.vue
-│   ├── main.ts
-│   ├── pages.json         # 页面路由 + 原生 TabBar 配置
-│   ├── manifest.json
-│   └── uni.scss
+my-tea/                        # 项目根（仅编排脚本，前后端各自管理依赖）
+├── web/                       # 前端 uni-app
+│   ├── src/
+│   │   ├── components/        # 通用组件（搜索栏、Banner、快捷入口、茶卡片等）
+│   │   ├── pages/             # 页面（index/identify/academy/mine + 子页）
+│   │   ├── static/tabbar/     # 底部导航栏图标（png）
+│   │   ├── types/             # TS 类型定义
+│   │   ├── data/              # Mock 数据（茶品、Banner、文化文章等）
+│   │   ├── utils/             # 工具函数（节气计算、路由跳转）
+│   │   ├── App.vue
+│   │   ├── main.ts
+│   │   ├── pages.json         # 页面路由 + 原生 TabBar 配置
+│   │   ├── manifest.json
+│   │   └── uni.scss
+│   ├── index.html
+│   ├── vite.config.ts
+│   ├── tsconfig.json
+│   └── package.json
+├── server/                    # 后端 NestJS + Prisma + PostgreSQL
+│   ├── src/                   # 模块：auth/tea/home/search/content/user/gift
+│   ├── prisma/                # schema + migrations + seed
+│   └── package.json
 ├── docs/
-│   └── 需求文档.md        # 项目需求文档
-├── package.json
-├── vite.config.ts
-├── tsconfig.json
+│   ├── 需求文档.md
+│   └── 接口文档.md            # API 接口清单
+├── package.json               # 根编排脚本（前后端各自管理依赖）
 └── README.md
 ```
 
@@ -65,30 +73,33 @@ my-tea/
 ### 1. 安装依赖
 
 ```bash
-npm install
+# 前端（npm）
+cd web && npm install
+
+# 后端（pnpm）
+cd ../server && pnpm install && pnpm prisma:generate
 ```
 
 > 注意：UniApp 模板使用了 SCSS，已通过 `sass` 依赖支持，无需额外配置。
 
 ### 2. 本地开发
 
+根目录提供统一编排脚本，也可进各子包单独运行：
+
 ```bash
-# 微信小程序（开发模式，文件改动自动编译）
-npm run dev:mp-weixin
-
-# H5（浏览器预览）
-npm run dev:h5
-
-# App（需安装对应运行环境）
-npm run dev:app
+# 根目录执行
+npm run dev:mp        # 微信小程序（前端）
+npm run dev:h5        # H5（前端）
+npm run dev:app       # App（前端）
+npm run dev:api       # 后端 API
 ```
 
 ### 3. 生产构建
 
 ```bash
-npm run build:mp-weixin   # 微信小程序产物
-npm run build:h5          # H5 产物
-npm run build:app         # App 产物
+npm run build:mp      # 微信小程序产物（web/dist/build/mp-weixin）
+npm run build:h5      # H5 产物（web/dist/build/h5）
+npm run build:api     # 后端产物（server/dist）
 ```
 
 ### 4. 类型检查
@@ -101,23 +112,23 @@ npm run type-check
 
 ## 📱 在微信开发者工具中预览
 
-UniApp 源码（`src/`）**不能直接**被微信开发者工具识别，必须先编译成小程序代码：
+UniApp 源码（`web/src/`）**不能直接**被微信开发者工具识别，必须先编译成小程序代码：
 
-1. 运行开发/构建命令，产物会生成在 `dist/` 下：
-   - 开发模式：`dist/dev/mp-weixin/`（改动自动热更新）
-   - 生产模式：`dist/build/mp-weixin/`（压缩、精简）
-2. 微信开发者工具 → **项目 → 导入项目**，目录选择 **`dist/dev/mp-weixin`**（或 `dist/build/mp-weixin`）。
+1. 运行 `npm run dev:mp` 或 `npm run build:mp`，产物会生成在 `web/dist/` 下：
+   - 开发模式：`web/dist/dev/mp-weixin/`（改动自动热更新）
+   - 生产模式：`web/dist/build/mp-weixin/`（压缩、精简）
+2. 微信开发者工具 → **项目 → 导入项目**，目录选择 **`web/dist/dev/mp-weixin`**（或 `web/dist/build/mp-weixin`）。
 3. AppID 填测试号或你自己的 AppID，点击「确定」。
 4. 导入后点一次「编译」，即可在模拟器中预览。
 
-> ⚠️ **关键点**：永远让开发者工具指向 `dist/` 下的产物目录，不要直接指向 `src/`。
+> ⚠️ **关键点**：永远让开发者工具指向 `web/dist/` 下的产物目录，不要直接指向 `web/src/`。
 
 ---
 
 ## 🧭 底部导航栏（TabBar）
 
 - 采用**微信原生 TabBar**（`pages.json` 中 `tabBar.custom: false`），由微信自身绘制，稳定可靠。
-- 四个入口：`首页 | 识茶 | 学院 | 我的`，图标位于 `src/static/tabbar/`（未选中灰 / 选中绿两套）。
+- 四个入口：`首页 | 识茶 | 学院 | 我的`，图标位于 `web/src/static/tabbar/`（未选中灰 / 选中绿两套）。
 - 早期曾尝试自定义 TabBar（`custom: true`），但在开发者工具中渲染不稳定，已切换为原生方案。
 
 ---
